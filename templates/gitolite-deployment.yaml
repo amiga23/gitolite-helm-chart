@@ -1,4 +1,4 @@
-apiVersion: extensions/v1beta1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ template "gitolite.fullname" . }}
@@ -82,4 +82,7 @@ spec:
       {{- else }}
         emptyDir: {}
       {{- end -}}
+{{- if .Values.Persistence.volumes }}
+{{ toYaml .Values.Persistence.volumes | indent 6 }}
+{{- end }}
 
